@@ -48,8 +48,8 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<ApiError> unexpected(Exception e) {
-        log.error("Unhandled error", e);
+    public ResponseEntity<ApiError> unexpected(Exception e, jakarta.servlet.http.HttpServletRequest req) {
+        log.error("Unhandled error on {} {}: {}", req.getMethod(), req.getRequestURI(), e.toString(), e);
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(new ApiError(500, "Something went wrong. Please try again.", null));
     }

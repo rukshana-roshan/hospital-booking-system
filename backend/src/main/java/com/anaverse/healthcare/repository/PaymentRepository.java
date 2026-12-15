@@ -20,7 +20,7 @@ public interface PaymentRepository extends JpaRepository<Payment, Long> {
     @Query("select p from Payment p where p.appointment.id = :appointmentId")
     Optional<Payment> findByAppointmentId(@Param("appointmentId") Long appointmentId);
 
-    @Query("select p from Payment p where p.appointment.id in :ids")
+    @Query("select p from Payment p join fetch p.appointment where p.appointment.id in :ids")
     List<Payment> findByAppointmentIds(@Param("ids") Collection<Long> ids);
 
     @Query("select p from Payment p join fetch p.appointment a where p.status in :open and p.expiresAt < :now and a.status = com.anaverse.healthcare.domain.AppointmentStatus.PENDING_PAYMENT")

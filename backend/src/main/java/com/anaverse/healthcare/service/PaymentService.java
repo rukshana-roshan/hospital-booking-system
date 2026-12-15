@@ -204,6 +204,7 @@ public class PaymentService {
         if (!expired.isEmpty()) log.info("Released {} unpaid appointment slot(s)", expired.size());
     }
 
+    @Transactional(readOnly = true)
     public Map<Long, Payment> forAppointments(List<Appointment> list) {
         if (list.isEmpty()) return Map.of();
         Map<Long, Payment> out = new java.util.HashMap<>();
