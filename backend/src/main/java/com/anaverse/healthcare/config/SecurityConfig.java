@@ -78,7 +78,8 @@ public class SecurityConfig {
         CorsConfiguration cfg = new CorsConfiguration();
         List<String> origins = Arrays.stream(props.cors().allowedOrigins().split(","))
                 .map(String::trim).filter(s -> !s.isEmpty()).toList();
-        cfg.setAllowedOrigins(origins);
+        // Patterns allow e.g. https://hospital-booking-system-*.vercel.app (Vercel preview URLs)
+        cfg.setAllowedOriginPatterns(origins);
         cfg.setAllowedMethods(List.of("GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"));
         cfg.setAllowedHeaders(List.of("Content-Type"));
         cfg.setAllowCredentials(true);

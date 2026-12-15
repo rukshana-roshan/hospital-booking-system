@@ -24,6 +24,12 @@ services:
         value: admin@anaverse.lk
       - key: ADMIN_PASSWORD
         generateValue: true   # see it in Render → anaverse-healthcare → Environment
+      # Sites allowed to call this API from the browser (the Vercel frontend + this service itself)
+      - key: CORS_ORIGINS
+        value: https://hospital-booking-system-goki.vercel.app,https://hospital-booking-system-*.vercel.app,https://anaverse-healthcare.onrender.com
+      # Where customers return after paying (the address they browse)
+      - key: PUBLIC_URL
+        value: https://hospital-booking-system-goki.vercel.app
       - key: SEED_DEMO_DATA
         value: "true"
       - key: PAYMENT_PROVIDER
