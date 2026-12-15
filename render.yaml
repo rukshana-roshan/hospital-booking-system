@@ -1,34 +1,23 @@
 # Render Blueprint: Dashboard → New → Blueprint → pick this repository.
-# Creates a PostgreSQL database and one web service (website + API) in Singapore.
-databases:
-  - name: anaverse-db
-    plan: free            # free databases expire after 30 days: upgrade to keep data
-    region: singapore
-    databaseName: anaverse
-    user: anaverse
-
+# One web service (website + API). It uses an EXISTING Postgres database through DATABASE_URL,
+# because a Render workspace can have only one free database. Anaverse keeps its tables in
+# its own schema ("anaverse"), so sharing a database with another app is safe.
 services:
   - type: web
     name: anaverse-healthcare
     runtime: docker
     plan: free            # free services sleep after 15 min without traffic
-    region: singapore
+    region: virginia      # same region as the database, so the fast internal URL works
     dockerfilePath: ./Dockerfile
     healthCheckPath: /actuator/health
     autoDeploy: true
     envVars:
       - key: SPRING_PROFILES_ACTIVE
         value: render
-      - key: DB_HOST
-        fromDatabase: { name: anaverse-db, property: host }
-      - key: DB_PORT
-        fromDatabase: { name: anaverse-db, property: port }
-      - key: DB_NAME
-        fromDatabase: { name: anaverse-db, property: database }
-      - key: DB_USERNAME
-        fromDatabase: { name: anaverse-db, property: user }
-      - key: DB_PASSWORD
-        fromDatabase: { name: anaverse-db, property: password }
+      - key: DATABASE_URL
+        sync: false       # paste the database's "Internal Database URL"
+      - key: DB_SCHEMA
+        value: anaverse
       - key: JWT_SECRET
         generateValue: true
       - key: ADMIN_EMAIL

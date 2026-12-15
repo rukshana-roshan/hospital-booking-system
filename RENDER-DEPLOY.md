@@ -1,6 +1,6 @@
 # Render-la Deploy Panradhu (website + API + database)
 
-Render-la oru **PostgreSQL database**-um, website + Spring Boot API serndha oru **web service**-um create aagum. Ellaam `render.yaml` (Blueprint) file-la already ready.
+Website + Spring Boot API serndha oru **web service** Render-la create aagum (`render.yaml` Blueprint). Database-ku unga Render-la already irukkura PostgreSQL-a (`bookease-db`) share pannum: Anaverse tables thaniyaa `anaverse` schema-la irukkum, salon data-va thodaadhu. Vera database (Render paid / Supabase / Neon) use panna, adhoda URL-a `DATABASE_URL`-la podunga.
 
 > Render-la managed **MySQL illai**, PostgreSQL mattum dhaan irukku. Indha project rendaiyum support pannum: Render-la PostgreSQL, Hostinger VPS-la MySQL. Code onnu dhaan, database-a paarthu sariyaana migration (`db/migration/postgresql` or `mysql`) automatic-aa run aagum.
 
@@ -17,8 +17,8 @@ Demo / portfolio-ku free plan podhum. Unmaiyaana hospital-ku **Starter web servi
 
 1. **Code-a GitHub-la podunga** (repo: `hospital-booking-system`). `render.yaml` and `Dockerfile` repo-oda root-la irukkanum.
 2. https://dashboard.render.com → sign in (GitHub account vechu).
-3. **New → Blueprint** → unga GitHub repo-va select pannunga → **Apply**.
-4. Render `anaverse-db` database-um `anaverse-healthcare` web service-um create pannum. Mudhal build 5–10 nimisham aagum (Docker: React build + Maven build).
+3. **New → Blueprint** → unga GitHub repo-va select pannunga.
+4. `DATABASE_URL` kekkum: Render → database (`bookease-db`) → **Connect** → **Internal Database URL**-a copy panni paste pannunga → **Apply**. `anaverse-healthcare` web service create aagum. Mudhal build 5–10 nimisham aagum (Docker: React build + Maven build).
 5. Mudinjadhum `https://anaverse-healthcare.onrender.com` maadhiri oru link kidaikkum. Adhu dhaan unga website.
 
 ## Admin login

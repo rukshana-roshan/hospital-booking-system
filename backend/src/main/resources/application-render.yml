@@ -5,10 +5,12 @@ server:
   port: ${PORT:10000}
 
 spring:
+  # Normally set from DATABASE_URL (see DatabaseUrlEnvironmentPostProcessor).
+  # The DB_* values below are only a fallback.
   datasource:
-    url: jdbc:postgresql://${DB_HOST}:${DB_PORT:5432}/${DB_NAME}?sslmode=prefer
-    username: ${DB_USERNAME}
-    password: ${DB_PASSWORD}
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:anaverse}?sslmode=prefer
+    username: ${DB_USERNAME:anaverse}
+    password: ${DB_PASSWORD:}
     hikari:
       maximum-pool-size: 5
 
