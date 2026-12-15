@@ -1,0 +1,22 @@
+# /etc/systemd/system/anaverse-api.service
+[Unit]
+Description=Anaverse Healthcare API (Spring Boot)
+After=network.target mysql.service
+Requires=mysql.service
+
+[Service]
+Type=simple
+User=anaverse
+Group=anaverse
+WorkingDirectory=/opt/anaverse
+EnvironmentFile=/etc/anaverse/anaverse.env
+ExecStart=/usr/bin/java -Xms256m -Xmx512m -Duser.timezone=Asia/Colombo -jar /opt/anaverse/anaverse-api.jar
+SuccessExitStatus=143
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

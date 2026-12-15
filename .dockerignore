@@ -1,0 +1,6 @@
+**/node_modules
+frontend/dist
+frontend/dist-preview
+frontend/images-source
+backend/target
+.git

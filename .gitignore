@@ -1,0 +1,12 @@
+node_modules/
+frontend/dist/
+frontend/dist-preview/
+frontend/images-source/
+backend/target/
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+*.iml
+.DS_Store

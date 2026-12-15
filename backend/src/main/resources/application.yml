@@ -1,0 +1,64 @@
+server:
+  port: ${PORT:8080}
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  forward-headers-strategy: framework
+  error:
+    include-message: never
+    include-stacktrace: never
+
+spring:
+  application:
+    name: anaverse-healthcare-api
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/anaverse?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Colombo&characterEncoding=UTF-8}
+    username: ${DB_USERNAME:anaverse}
+    password: ${DB_PASSWORD:change-me}
+    hikari:
+      maximum-pool-size: 10
+  jpa:
+    hibernate:
+      ddl-auto: none   # schema is managed by Flyway migrations
+    open-in-view: false
+    properties:
+      hibernate.jdbc.time_zone: Asia/Colombo
+  flyway:
+    enabled: true
+    # {vendor} = mysql or postgresql, picked from the database you connect to
+    locations: classpath:db/migration/{vendor}
+  jackson:
+    time-zone: Asia/Colombo
+    default-property-inclusion: non_null
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+app:
+  jwt:
+    # MUST be overridden in production with a long random value (min 32 chars)
+    secret: ${JWT_SECRET:dev-only-secret-change-me-dev-only-secret-change-me}
+    expiry-hours: ${JWT_EXPIRY_HOURS:12}
+  cookie:
+    name: AV_TOKEN
+    secure: ${COOKIE_SECURE:false}
+  cors:
+    # Comma-separated. Only needed when frontend runs on a different origin (e.g. Vite dev server).
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
+  payment:
+    # "payhere" = real card payments through PayHere. "test" = development mode (no money moves, clearly labelled).
+    provider: ${PAYMENT_PROVIDER:test}
+    merchant-id: ${PAYHERE_MERCHANT_ID:}
+    merchant-secret: ${PAYHERE_MERCHANT_SECRET:}
+    sandbox: ${PAYHERE_SANDBOX:true}
+    public-url: ${PUBLIC_URL:http://localhost:5173}
+    hold-minutes: ${PAYMENT_HOLD_MINUTES:15}
+    currency: LKR
+  seed:
+    demo-data: ${SEED_DEMO_DATA:true}
+    admin-email: ${ADMIN_EMAIL:admin@anaverse.lk}
+    admin-password: ${ADMIN_PASSWORD:Admin@12345}
